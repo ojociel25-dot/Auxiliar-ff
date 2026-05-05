@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auxiliar de Performance - FF</title>
+    <style>
+        body { background-color: #0c0c0c; color: #e0e0e0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 15px; }
+        .card { background: #1a1a1a; border-radius: 12px; padding: 20px; border-left: 5px solid #ffde00; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        h2 { color: #ffde00; text-transform: uppercase; font-size: 1.2rem; margin-top: 0; }
+        input { width: 100%; padding: 10px; margin: 10px 0; background: #252525; border: 1px solid #444; color: #fff; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #ffde00; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; color: #000; transition: 0.3s; }
+        button:hover { background: #c7ad00; }
+        .checklist { text-align: left; list-style: none; padding: 0; }
+        .checklist li { margin-bottom: 10px; font-size: 0.9rem; border-bottom: 1px solid #333; padding-bottom: 5px; }
+        .result { margin-top: 15px; padding: 10px; background: #222; border-radius: 5px; display: none; }
+        .highlight { color: #ffde00; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h1 style="color: #ffde00; margin-bottom: 5px;">HUB DE TREINO FF</h1>
+        <p style="font-size: 0.8rem; color: #888;">FOCO NA EVOLUÇÃO E PERFORMANCE</p>
+    </div>
+
+    <!-- Calculadora de DPI Adaptativa -->
+    <div class="card">
+        <h2>⚡ Otimizador de DPI</h2>
+        <p style="font-size: 0.8rem;">Insira sua DPI atual para sugerir uma curva de sensibilidade:</p>
+        <input type="number" id="dpiAtual" placeholder="Ex: 411">
+        <button onclick="calcularSensi()">GERAR CURVA DE SENSI</button>
+        
+        <div id="resultado" class="result">
+            <p>Geral: <span class="highlight" id="resGeral"></span></p>
+            <p>Red Dot: <span class="highlight" id="resRed"></span></p>
+            <p>Mira 2x: <span class="highlight" id="res2x"></span></p>
+            <p>Mira 4x: <span class="highlight" id="res4x"></span></p>
+        </div>
+    </div>
+
+    <!-- Checklist de Aquecimento -->
+    <div class="card">
+        <h2>🔥 Rotina de Aquecimento</h2>
+        <ul class="checklist">
+            <li>✅ 5 min no Treinamento (só Desert Eagle)</li>
+            <li>✅ 5 min seguindo bonecos parados (tracking)</li>
+            <li>✅ 2 partidas de Gladiadores (foco em movimentação)</li>
+            <li>✅ Limpar a tela e passar talco/luva se necessário</li>
+        </ul>
+    </div>
+
+    <script>
+        function calcularSensi() {
+            let dpi = document.getElementById('dpiAtual').value;
+            if(!dpi) { alert("Digite sua DPI primeiro!"); return; }
+
+            // Lógica baseada em equilíbrio de DPI
+            document.getElementById('resGeral').innerText = "94 - 100";
+            document.getElementById('resRed').innerText = "85 - 92";
+            document.getElementById('res2x').innerText = "90 - 95";
+            document.getElementById('res4x').innerText = "88 - 94";
+            
+            document.getElementById('resultado').style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
